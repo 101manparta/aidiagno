@@ -31,6 +31,7 @@ import {
   AdminMediaLibrary,
 } from '../components/admin/AdminMediaAndArticles';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { GlassBackdrop } from '../components/common/GlassBackdrop';
 import { useSiteData } from '../context/SiteDataContext';
 import { auth } from '../lib/firebase';
 import {
@@ -166,11 +167,12 @@ export function AdminPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+    <div className="relative min-h-screen glass-canvas flex flex-col lg:flex-row">
+      <GlassBackdrop />
       {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#0F2747] text-slate-200 flex flex-col justify-between shrink-0">
+      <aside className="relative z-10 w-full lg:w-64 glass-panel-navy text-slate-100 flex flex-col justify-between shrink-0 lg:m-3 lg:rounded-3xl overflow-hidden">
         <div>
-          <div className="p-5 border-b border-slate-800">
+          <div className="p-5 border-b border-white/20">
             <BrandLogo brandName="AI Diagno CMS" darkText={false} />
             <div className="mt-3 text-[11px] font-mono text-[#38BDF8]">
               {adminUser.role} · {adminUser.email}
@@ -185,10 +187,10 @@ export function AdminPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveModule(item.id)}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                     active
-                      ? 'bg-[#0756B8] text-white'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-white/20 text-white border border-white/30 shadow-sm backdrop-blur-md'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white border border-transparent'
                   }`}
                 >
                   <span className="flex items-center gap-3 min-w-0">
@@ -197,8 +199,8 @@ export function AdminPage() {
                   </span>
                   {typeof item.count === 'number' && item.count > 0 && (
                     <span
-                      className={`font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded ${
-                        active ? 'bg-white/20 text-white' : 'bg-[#0756B8] text-white'
+                      className={`font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${
+                        active ? 'bg-white text-[#0F2747]' : 'bg-[#38BDF8] text-[#0F2747]'
                       }`}
                     >
                       {item.count}
@@ -210,10 +212,10 @@ export function AdminPage() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-800 space-y-2">
+        <div className="p-4 border-t border-white/20 space-y-2">
           <Link
             to="/"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-white bg-white/10 border border-white/25 rounded-full hover:bg-white/20 transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Lihat Situs Publik</span>
@@ -221,7 +223,7 @@ export function AdminPage() {
           <button
             type="button"
             onClick={() => void signOut(auth)}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-950/50 rounded-lg"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 rounded-full transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Keluar</span>
@@ -230,19 +232,19 @@ export function AdminPage() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 lg:p-8 overflow-y-auto">
+      <main className="relative z-10 flex-1 p-5 lg:p-8 overflow-y-auto">
         {dataLoading || !bundle ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-600">
+          <div className="glass-panel-strong rounded-3xl p-10 text-center text-sm text-slate-700">
             Memuat data CMS dari Firestore...
           </div>
         ) : (
           <div className="max-w-6xl mx-auto">
             {activeModule === 'dashboard' && (
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
                   <div>
                     <h1 className="text-xl font-bold text-[#0F2747]">Dashboard Admin CMS</h1>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-700">
                       Ringkasan status konten publik, prospek konsultasi, dan riwayat perubahan.
                     </p>
                   </div>
@@ -275,60 +277,60 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setActiveModule('leads')}
-                    className="bg-white border border-slate-200 rounded-xl p-5 space-y-1 text-left hover:border-[#0756B8]/40 transition-colors"
+                    className="glass-panel-vivid rounded-3xl p-5 space-y-1 text-left transition-transform hover:-translate-y-0.5"
                   >
-                    <div className="text-xs font-medium text-slate-500">
+                    <div className="text-xs font-medium text-slate-700">
                       Permintaan Konsultasi Baru
                     </div>
                     <div className="text-2xl font-bold font-mono tabular-nums text-[#0756B8]">
                       {newConsultationCount}
                     </div>
-                    <div className="text-xs text-slate-500 tabular-nums">
+                    <div className="text-xs text-slate-600 tabular-nums">
                       Total {bundle.consultations.length} permintaan masuk
                     </div>
                   </button>
 
-                  <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
-                    <div className="text-xs font-medium text-slate-500">Produk Terbit</div>
+                  <div className="glass-panel-strong rounded-3xl p-5 space-y-1">
+                    <div className="text-xs font-medium text-slate-600">Produk Terbit</div>
                     <div className="text-2xl font-bold font-mono tabular-nums text-[#0F2747]">
                       {bundle.products.filter((p) => p.status === 'published').length}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-slate-600">
                       Dari {bundle.products.length} kategori produk
                     </div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
-                    <div className="text-xs font-medium text-slate-500">Paket Harga</div>
+                  <div className="glass-panel-strong rounded-3xl p-5 space-y-1">
+                    <div className="text-xs font-medium text-slate-600">Paket Harga</div>
                     <div className="text-2xl font-bold font-mono tabular-nums text-[#0F2747]">
                       {bundle.pricingPlans.length}
                     </div>
-                    <div className="text-xs text-slate-500">Starter, Professional, Enterprise</div>
+                    <div className="text-xs text-slate-600">Starter, Professional, Enterprise</div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
-                    <div className="text-xs font-medium text-slate-500">Artikel Terbit</div>
+                  <div className="glass-panel-strong rounded-3xl p-5 space-y-1">
+                    <div className="text-xs font-medium text-slate-600">Artikel Terbit</div>
                     <div className="text-2xl font-bold font-mono tabular-nums text-[#16A085]">
                       {bundle.articles.filter((a) => a.status === 'published').length}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-slate-600">
                       Total {bundle.articles.length} artikel di CMS
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+                <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
                   <h2 className="text-sm font-bold text-[#0F2747]">Aktivitas Perubahan Terakhir</h2>
                   {bundle.auditLogs.length === 0 ? (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       Belum ada riwayat perubahan di database. Klik &ldquo;Simpan Data Awal ke Firestore&rdquo; atau mulai mengedit modul konten.
                     </p>
                   ) : (
-                    <ul className="divide-y divide-slate-100 text-xs">
+                    <ul className="divide-y divide-white/80 text-xs">
                       {bundle.auditLogs.slice(0, 6).map((log) => (
                         <li key={log.id} className="py-2.5 flex items-center justify-between gap-4">
                           <span className="text-[#0F2747] font-medium">{log.summary}</span>
-                          <span className="font-mono text-slate-400 shrink-0">
+                          <span className="font-mono text-slate-500 shrink-0">
                             {log.actorEmail}
                           </span>
                         </li>

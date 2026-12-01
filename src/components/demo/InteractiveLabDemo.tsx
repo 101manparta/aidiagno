@@ -494,9 +494,9 @@ export function InteractiveLabDemo({
 
   return (
     <div className="space-y-8">
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="glass-panel-strong rounded-3xl overflow-hidden">
         {/* Isolation Banner */}
-        <div className="bg-[#0F2747] text-white px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="glass-panel-navy text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 font-medium">
             <Activity className="w-4 h-4 text-[#38BDF8] shrink-0" strokeWidth={1.75} />
             <span>
@@ -510,7 +510,7 @@ export function InteractiveLabDemo({
         </div>
 
         {/* Tab Bar */}
-        <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 overflow-x-auto">
+        <div className="border-b border-white/75 bg-white/45 backdrop-blur-md px-4 py-2.5 overflow-x-auto">
           <div className="flex items-center gap-1.5 min-w-max">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
@@ -519,10 +519,10 @@ export function InteractiveLabDemo({
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabSelect(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all ${
                   active
-                    ? 'bg-[#0756B8] text-white'
-                    : 'text-slate-600 hover:text-[#0F2747] hover:bg-white'
+                    ? 'glass-btn-primary text-white'
+                    : 'text-[#0F2747]/80 hover:text-[#0F2747] hover:bg-white/75'
                 }`}
               >
                 {tab.icon}
@@ -559,7 +559,7 @@ export function InteractiveLabDemo({
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Contoh: Dewi Kartika"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -571,7 +571,7 @@ export function InteractiveLabDemo({
                     max={110}
                     value={newAge}
                     onChange={(e) => setNewAge(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input font-mono tabular-nums"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -579,7 +579,7 @@ export function InteractiveLabDemo({
                   <select
                     value={newGender}
                     onChange={(e) => setNewGender(e.target.value as 'Laki-laki' | 'Perempuan')}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     <option value="Laki-laki">Laki-laki</option>
                     <option value="Perempuan">Perempuan</option>
@@ -591,7 +591,7 @@ export function InteractiveLabDemo({
                 <select
                   value={newUnit}
                   onChange={(e) => setNewUnit(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 >
                   <option value="Poli Umum">Poli Umum</option>
                   <option value="Poli Penyakit Dalam">Poli Penyakit Dalam</option>
@@ -601,7 +601,7 @@ export function InteractiveLabDemo({
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full glass-btn-primary"
               >
                 <Plus className="w-4 h-4" />
                 <span>Daftarkan Pasien Simulasi</span>
@@ -620,9 +620,9 @@ export function InteractiveLabDemo({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="overflow-x-auto border border-slate-200 rounded-lg">
+              <div className="overflow-x-auto rounded-2xl bg-white/55 border border-white/85 backdrop-blur-md">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                  <thead className="bg-white/65 border-b border-white/80 text-xs text-slate-600">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold">No. RM</th>
                       <th className="py-2.5 px-3 font-semibold">Nama</th>
@@ -671,7 +671,7 @@ export function InteractiveLabDemo({
                 <select
                   value={orderPatientId}
                   onChange={(e) => setOrderPatientId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 >
                   {patients.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -685,7 +685,7 @@ export function InteractiveLabDemo({
                 <select
                   value={orderPanel}
                   onChange={(e) => setOrderPanel(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 >
                   {Object.keys(PANEL_TEMPLATES).map((panel) => (
                     <option key={panel} value={panel}>
@@ -715,7 +715,7 @@ export function InteractiveLabDemo({
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full glass-btn-primary"
               >
                 <Barcode className="w-4 h-4" />
                 <span>Buat Order &amp; Cetak Barcode</span>
@@ -734,9 +734,9 @@ export function InteractiveLabDemo({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="overflow-x-auto border border-slate-200 rounded-lg">
+              <div className="overflow-x-auto rounded-2xl bg-white/55 border border-white/85 backdrop-blur-md">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                  <thead className="bg-white/65 border-b border-white/80 text-xs text-slate-600">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold">Barcode</th>
                       <th className="py-2.5 px-3 font-semibold">Pasien</th>
@@ -788,9 +788,9 @@ export function InteractiveLabDemo({
               </button>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <div className="overflow-x-auto rounded-2xl bg-white/55 border border-white/85 backdrop-blur-md">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                <thead className="bg-white/65 border-b border-white/80 text-xs text-slate-600">
                   <tr>
                     <th className="py-3 px-3 font-semibold">Barcode</th>
                     <th className="py-3 px-3 font-semibold">Pasien &amp; Panel</th>
@@ -895,9 +895,9 @@ export function InteractiveLabDemo({
               </div>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <div className="overflow-x-auto rounded-2xl bg-white/55 border border-white/85 backdrop-blur-md">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                <thead className="bg-white/65 border-b border-white/80 text-xs text-slate-600">
                   <tr>
                     <th className="py-2.5 px-3 font-semibold">Parameter</th>
                     <th className="py-2.5 px-3 font-semibold">Hasil Saat Ini</th>
@@ -1043,7 +1043,7 @@ export function InteractiveLabDemo({
               </div>
             </div>
 
-            <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/60 overflow-x-auto">
+            <div className="rounded-2xl p-4 bg-white/60 border border-white/85 backdrop-blur-md overflow-x-auto">
               <svg
                 viewBox={`0 0 ${chartW} ${chartH}`}
                 className="w-full min-w-[540px] h-auto"
@@ -1135,7 +1135,7 @@ export function InteractiveLabDemo({
               </svg>
 
               {selectedPointIdx !== null && currentQc.points[selectedPointIdx] && (
-                <div className="mt-2 pt-2 border-t border-slate-200 text-xs font-mono text-slate-700 flex items-center justify-between">
+                <div className="mt-2 pt-2 border-t border-white/80 text-xs font-mono text-slate-700 flex items-center justify-between">
                   <span>
                     Run Terpilih: {currentQc.points[selectedPointIdx].run} · Nilai:{' '}
                     {currentQc.points[selectedPointIdx].value} {currentQc.unit}
@@ -1153,7 +1153,7 @@ export function InteractiveLabDemo({
             </div>
 
             {/* Westgard Rules Summary */}
-            <div className="border border-slate-200 rounded-lg p-4 space-y-2.5">
+            <div className="rounded-2xl bg-white/55 border border-white/85 p-4 space-y-2.5">
               <div className="text-xs font-bold text-[#0F2747]">
                 Evaluasi Aturan Westgard Terkonfigurasi
               </div>
@@ -1167,10 +1167,10 @@ export function InteractiveLabDemo({
                   {westgardAssessment.violations.map((v) => (
                     <div
                       key={v.rule}
-                      className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 ${
+                      className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
                         v.severity === 'reject'
-                          ? 'bg-rose-50 border-rose-200 text-rose-900'
-                          : 'bg-amber-50 border-amber-200 text-amber-900'
+                          ? 'bg-rose-50/90 border-rose-200 text-rose-900'
+                          : 'bg-amber-50/90 border-amber-200 text-amber-900'
                       }`}
                     >
                       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1189,22 +1189,22 @@ export function InteractiveLabDemo({
         {/* TAB 6: EXAMPLE AI QUALITY INTELLIGENCE */}
         {activeTab === 'ai_qi' && (
           <div className="space-y-5">
-            <div className="border border-slate-200 rounded-lg p-5 bg-slate-50/70 space-y-2">
+            <div className="glass-panel-vivid rounded-2xl p-5 space-y-2">
               <div className="flex items-center gap-2 text-sm font-bold text-[#0F2747]">
                 <BrainCircuit className="w-5 h-5 text-[#0756B8]" strokeWidth={1.75} />
                 <span>Contoh AI Quality Intelligence (Simulasi Analisis Mutu &amp; Delta Check)</span>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 Panel ini mendemonstrasikan bagaimana aturan statistik QC dan Delta Check dirangkum menjadi catatan peninjauan bagi analis. Fitur rekomendasi otomatis lanjutan ditandai sebagai modul dalam pengembangan tervalidasi.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="border border-slate-200 rounded-lg p-5 space-y-3">
+              <div className="rounded-2xl bg-white/60 border border-white/85 p-5 space-y-3">
                 <h5 className="text-sm font-bold text-[#0F2747]">
                   Ringkasan Tren QC ({currentQc.label})
                 </h5>
-                <div className="text-xs text-slate-600 space-y-2 leading-relaxed">
+                <div className="text-xs text-slate-700 space-y-2 leading-relaxed">
                   <p>
                     Dari 10 titik kontrol terakhir, nilai terakhir berada pada{' '}
                     <span className="font-mono font-semibold text-[#0F2747]">
@@ -1224,7 +1224,7 @@ export function InteractiveLabDemo({
                 </div>
               </div>
 
-              <div className="border border-slate-200 rounded-lg p-5 space-y-3">
+              <div className="rounded-2xl bg-white/60 border border-white/85 p-5 space-y-3">
                 <h5 className="text-sm font-bold text-[#0F2747]">
                   Penandaan Delta Check pada Order Aktif
                 </h5>
@@ -1240,12 +1240,12 @@ export function InteractiveLabDemo({
                     return (
                       <div
                         key={ord.id}
-                        className="text-xs border-b border-slate-100 pb-2 last:border-b-0 last:pb-0"
+                        className="text-xs border-b border-white/80 pb-2 last:border-b-0 last:pb-0"
                       >
                         <div className="font-semibold text-[#0F2747]">
                           {ord.barcode} · {ord.patientName}
                         </div>
-                        <div className="text-slate-600 mt-0.5">
+                        <div className="text-slate-700 mt-0.5">
                           {flagged.length > 0
                             ? `${flagged.length} parameter melewati ambang Delta Check (${flagged
                                 .map((f) => f.code)

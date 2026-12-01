@@ -113,25 +113,25 @@ export function AdminMediaLibrary({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 pb-4">
+      <div className="border-b border-white/75 pb-4">
         <h2 className="text-lg font-bold text-[#0F2747]">Pustaka Media</h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-600">
           Unggah gambar baru atau daftarkan URL media untuk digunakan pada halaman beranda, produk, dan artikel.
         </p>
       </div>
 
       <form
         onSubmit={handleAdd}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="glass-panel-strong rounded-3xl p-6 space-y-4"
       >
         <h3 className="text-sm font-bold text-[#0F2747]">Tambah / Unggah Aset Gambar</h3>
         {errorMsg && (
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
+          <div className="p-3 rounded-2xl bg-rose-50/90 border border-rose-200 text-xs text-rose-800">
             {errorMsg}
           </div>
         )}
         {notice && (
-          <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+          <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{notice}</span>
           </div>
@@ -145,7 +145,7 @@ export function AdminMediaLibrary({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Contoh: Ruang Analitik Hematologi"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
           <div className="space-y-1.5">
@@ -155,7 +155,7 @@ export function AdminMediaLibrary({
               value={altText}
               onChange={(e) => setAltText(e.target.value)}
               placeholder="Deskripsi visual untuk aksesibilitas"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
           <div className="space-y-1.5">
@@ -163,7 +163,7 @@ export function AdminMediaLibrary({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             >
               <option value="Hero & Fasilitas">Hero &amp; Fasilitas</option>
               <option value="Produk">Produk</option>
@@ -183,12 +183,12 @@ export function AdminMediaLibrary({
               value={url.startsWith('data:') ? '[Gambar terkompresi siap disimpan]' : url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://... atau /src/assets/..."
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0F2747] bg-slate-100 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-200">
+            <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary cursor-pointer whitespace-nowrap shrink-0">
               <Upload className="w-4 h-4" />
               <span>{uploading ? 'Memproses...' : 'Pilih Berkas Gambar'}</span>
               <input
@@ -202,7 +202,7 @@ export function AdminMediaLibrary({
             <button
               type="submit"
               disabled={uploading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60 whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Simpan ke Pustaka</span>
@@ -215,9 +215,9 @@ export function AdminMediaLibrary({
         {assets.map((asset) => (
           <div
             key={asset.id}
-            className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between"
+            className="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between"
           >
-            <div className="aspect-[16/10] bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <div className="aspect-[16/10] bg-white/55 border-b border-white/75 overflow-hidden">
               <SafeImage
                 src={asset.url}
                 alt={asset.altText}
@@ -228,18 +228,18 @@ export function AdminMediaLibrary({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="text-sm font-bold text-[#0F2747]">{asset.title}</div>
-                  <div className="text-xs text-slate-500">{asset.category}</div>
+                  <div className="text-xs text-slate-600">{asset.category}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => void onDeleteAsset(asset.id)}
-                  className="p-1.5 text-rose-600 hover:bg-rose-50 rounded"
+                  className="p-1.5 text-rose-600 hover:bg-rose-50/80 rounded-full transition-colors"
                   title="Hapus Aset"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
-              <div className="text-[11px] font-mono text-slate-400 truncate">
+              <div className="text-[11px] font-mono text-slate-500 truncate">
                 {asset.url.startsWith('data:') ? 'Gambar Tersimpan (Base64 Terkompresi)' : asset.url}
               </div>
             </div>
@@ -317,17 +317,17 @@ export function AdminArticlesEditor({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
         <div>
           <h2 className="text-lg font-bold text-[#0F2747]">Manajemen Artikel &amp; Wawasan</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Buat, pratinjau, terbitkan, arsipkan, atau hapus artikel edukasi laboratorium.
           </p>
         </div>
         <button
           type="button"
           onClick={handleCreateNew}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Artikel Baru</span>
@@ -341,13 +341,13 @@ export function AdminArticlesEditor({
               key={a.id}
               type="button"
               onClick={() => handleSelect(a)}
-              className={`w-full text-left p-4 rounded-xl border transition-colors ${
+              className={`w-full text-left p-4 rounded-2xl transition-all ${
                 draft?.id === a.id
-                  ? 'border-[#0756B8] bg-sky-50/40'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
+                  ? 'glass-panel-vivid ring-2 ring-[#0756B8]/30'
+                  : 'glass-panel hover:bg-white/80'
               }`}
             >
-              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 mb-1">
                 <span>{a.category}</span>
                 <span className="font-mono uppercase">{a.status}</span>
               </div>
@@ -358,9 +358,9 @@ export function AdminArticlesEditor({
 
         <div className="lg:col-span-8">
           {draft && (
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+            <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
               {notice && (
-                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{notice}</span>
                 </div>
@@ -373,7 +373,7 @@ export function AdminArticlesEditor({
                     type="text"
                     value={draft.title}
                     onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -382,7 +382,7 @@ export function AdminArticlesEditor({
                     type="text"
                     value={draft.slug}
                     onChange={(e) => setDraft({ ...draft, slug: e.target.value })}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono rounded-xl glass-input"
                   />
                 </div>
               </div>
@@ -394,7 +394,7 @@ export function AdminArticlesEditor({
                     type="text"
                     value={draft.category}
                     onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -403,7 +403,7 @@ export function AdminArticlesEditor({
                     type="date"
                     value={draft.publishedDate}
                     onChange={(e) => setDraft({ ...draft, publishedDate: e.target.value })}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -413,7 +413,7 @@ export function AdminArticlesEditor({
                     onChange={(e) =>
                       setDraft({ ...draft, status: e.target.value as ContentStatus })
                     }
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
@@ -429,7 +429,7 @@ export function AdminArticlesEditor({
                     type="text"
                     value={draft.authorName}
                     onChange={(e) => setDraft({ ...draft, authorName: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -437,7 +437,7 @@ export function AdminArticlesEditor({
                   <select
                     value={draft.coverImageUrl}
                     onChange={(e) => setDraft({ ...draft, coverImageUrl: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     {mediaAssets.map((m) => (
                       <option key={m.id} value={m.url}>
@@ -454,7 +454,7 @@ export function AdminArticlesEditor({
                   rows={2}
                   value={draft.excerpt}
                   onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
@@ -464,15 +464,15 @@ export function AdminArticlesEditor({
                   rows={8}
                   value={draft.content}
                   onChange={(e) => setDraft({ ...draft, content: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/75">
                 <button
                   type="button"
                   onClick={() => void onDeleteArticle(draft.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50/80 rounded-full transition-colors whitespace-nowrap shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Hapus</span>
@@ -481,7 +481,7 @@ export function AdminArticlesEditor({
                   <button
                     type="button"
                     onClick={() => setPreviewOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F2747] border border-slate-300 rounded-lg hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary whitespace-nowrap shrink-0"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Pratinjau</span>
@@ -490,7 +490,7 @@ export function AdminArticlesEditor({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSave('archived')}
-                    className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200"
+                    className="px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary whitespace-nowrap shrink-0"
                   >
                     Arsipkan
                   </button>
@@ -498,7 +498,7 @@ export function AdminArticlesEditor({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSave('published')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     <Save className="w-4 h-4" />
                     <span>{saving ? 'Menyimpan...' : 'Terbitkan Artikel'}</span>
@@ -511,20 +511,24 @@ export function AdminArticlesEditor({
       </div>
 
       {previewOpen && draft && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="fixed inset-0 z-50 bg-[#0F2747]/40 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="glass-panel-strong rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/75 pb-3">
               <span className="text-xs font-bold text-[#0756B8]">Pratinjau Artikel</span>
-              <button type="button" onClick={() => setPreviewOpen(false)}>
-                <X className="w-4 h-4 text-slate-500" />
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                className="p-1.5 rounded-full glass-btn-secondary"
+              >
+                <X className="w-4 h-4 text-slate-600" />
               </button>
             </div>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-600">
               {draft.category} · {draft.publishedDate} · {draft.authorName}
             </div>
             <h3 className="text-2xl font-bold text-[#0F2747]">{draft.title}</h3>
             <p className="text-sm text-slate-600">{draft.excerpt}</p>
-            <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line border-t border-slate-100 pt-4">
+            <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line border-t border-white/75 pt-4">
               {draft.content}
             </div>
           </div>
@@ -565,26 +569,27 @@ export function AdminDemoSettings({ homepage, onSave }: DemoSettingsProps) {
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-2xl">
-      <div className="border-b border-slate-200 pb-4">
+      <div className="border-b border-white/75 pb-4">
         <h2 className="text-lg font-bold text-[#0F2747]">Pengaturan Demo Produk Publik</h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-600">
           Kontrol ketersediaan lingkungan simulasi publik, tab awal, serta catatan isolasi data.
         </p>
       </div>
 
       {notice && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+      <div className="glass-panel-strong rounded-3xl p-6 space-y-5">
         <label className="flex items-center gap-3 text-sm font-semibold text-[#0F2747]">
           <input
             type="checkbox"
             checked={demoEnabled}
             onChange={(e) => setDemoEnabled(e.target.checked)}
+            className="w-4 h-4 accent-[#0756B8]"
           />
           <span>Aktifkan Demo Produk Interaktif di Halaman Publik &amp; Beranda</span>
         </label>
@@ -594,7 +599,7 @@ export function AdminDemoSettings({ homepage, onSave }: DemoSettingsProps) {
           <select
             value={demoDefaultTab}
             onChange={(e) => setDemoDefaultTab(e.target.value)}
-            className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+            className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
           >
             <option value="registration">1. Pendaftaran Pasien</option>
             <option value="orders">2. Order Pemeriksaan</option>
@@ -613,14 +618,14 @@ export function AdminDemoSettings({ homepage, onSave }: DemoSettingsProps) {
             rows={2}
             value={demoBannerNote}
             onChange={(e) => setDemoBannerNote(e.target.value)}
-            className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+            className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60"
         >
           <Save className="w-4 h-4" />
           <span>{saving ? 'Menyimpan...' : 'Simpan Pengaturan Demo'}</span>

@@ -146,16 +146,16 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
 
   if (submittedId) {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl p-8 space-y-4">
-        <div className="w-11 h-11 rounded-lg bg-emerald-50 text-[#16A085] flex items-center justify-center">
+      <div className="glass-panel-strong rounded-3xl p-8 space-y-4">
+        <div className="w-12 h-12 rounded-2xl glass-icon-tile text-[#16A085] flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" strokeWidth={1.75} />
         </div>
         <h3 className="text-xl font-bold text-[#0F2747]">Permintaan Konsultasi Berhasil Dikirim</h3>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <p className="text-sm text-slate-700 leading-relaxed">
           Terima kasih. Pengajuan konsultasi Anda telah tersimpan di sistem kami dengan status awal{' '}
           <strong className="text-[#0F2747]">Baru</strong> dan siap ditindaklanjuti oleh tim teknis AI Diagno.
         </p>
-        <div className="pt-2 text-xs font-mono text-slate-500 tabular-nums">
+        <div className="pt-2 text-xs font-mono text-slate-600 tabular-nums">
           Referensi Tiket: {submittedId}
         </div>
         <button
@@ -164,7 +164,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
             mountedAtRef.current = Date.now();
             setSubmittedId(null);
           }}
-          className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[#0756B8] border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full glass-btn-secondary"
         >
           Kirim Permintaan Lain
         </button>
@@ -176,11 +176,11 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5"
+      className="glass-panel-strong rounded-3xl p-6 sm:p-8 space-y-5"
     >
       <div>
         <h3 className="text-lg font-bold text-[#0F2747]">Formulir Permintaan Konsultasi</h3>
-        <p className="text-sm text-slate-600 mt-1">
+        <p className="text-sm text-slate-700 mt-1">
           Lengkapi informasi fasilitas Anda agar tim kami dapat menyiapkan sesi diskusi atau peninjauan modul yang relevan.
         </p>
       </div>
@@ -188,7 +188,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-800"
+          className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 text-sm text-rose-800"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />
           <span>{errorMsg}</span>
@@ -210,7 +210,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Contoh: dr. Hendra Wijaya, Sp.PK"
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+            className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
           />
         </div>
 
@@ -228,7 +228,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
             value={facilityName}
             onChange={(e) => setFacilityName(e.target.value)}
             placeholder="Contoh: Laboratorium Klinik Sentosa"
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+            className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
           />
         </div>
       </div>
@@ -244,7 +244,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
             required
             value={facilityType}
             onChange={(e) => setFacilityType(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+            className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
           >
             {ALLOWED_FACILITY_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -264,7 +264,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
             required
             value={requiredSolution}
             onChange={(e) => setRequiredSolution(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+            className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
           >
             {ALLOWED_SOLUTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -288,7 +288,7 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
           value={contactChannel}
           onChange={(e) => setContactChannel(e.target.value)}
           placeholder="Contoh: manajemen@klinikanda.id atau +62812xxxxxxx"
-          className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+          className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
         />
       </div>
 
@@ -304,14 +304,14 @@ export function ConsultationForm({ defaultSolution }: ConsultationFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Ceritakan perkiraan volume sampel harian, jumlah alat analyzer, atau kebutuhan integrasi SIMRS."
-          className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0756B8] focus:border-[#0756B8]"
+          className="w-full px-4 py-2.5 text-sm rounded-xl glass-input"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-full glass-btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Send className="w-4 h-4" strokeWidth={1.75} />
         <span>{submitting ? 'Mengirim Permintaan...' : 'Kirim Permintaan Konsultasi'}</span>

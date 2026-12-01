@@ -368,29 +368,29 @@ export function LabPipelineVisualization({
   return (
     <section
       aria-labelledby="pipeline-section-title"
-      className="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 space-y-6"
+      className="glass-panel-strong rounded-3xl p-5 sm:p-7 space-y-6"
     >
       {/* Header & Specimen Selector */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/80 pb-5">
         <div className="space-y-1">
           <h3 id="pipeline-section-title" className="text-xl font-bold text-[#0F2747]">
             Alur Proses Laboratorium
           </h3>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-700">
             Pantau perjalanan spesimen dan data melalui setiap tahap proses.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-xs">
-            <label htmlFor="pipeline-specimen-select" className="font-semibold text-slate-600">
+            <label htmlFor="pipeline-specimen-select" className="font-semibold text-slate-700">
               Spesimen Simulasi:
             </label>
             <select
               id="pipeline-specimen-select"
               value={selectedOrder.id}
               onChange={(e) => onSelectOrder(e.target.value)}
-              className="px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white text-[#0F2747] focus:outline-none focus:ring-2 focus:ring-[#0756B8]"
+              className="px-3.5 py-1.5 text-xs font-mono rounded-xl glass-input text-[#0F2747]"
             >
               {orders.map((ord) => (
                 <option key={ord.id} value={ord.id}>
@@ -406,7 +406,7 @@ export function LabPipelineVisualization({
               onResetSimulation();
               setInspectedId('registration');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0F2747] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full glass-btn-secondary whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span>Reset Simulasi</span>
@@ -633,7 +633,7 @@ export function LabPipelineVisualization({
       </div>
 
       {/* Selected Node Inspection Panel */}
-      <div className="border border-slate-200 rounded-xl bg-slate-50/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-panel-vivid rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-mono font-bold text-[#0F2747]">
@@ -657,13 +657,13 @@ export function LabPipelineVisualization({
           </div>
 
           <p className="text-sm font-medium text-[#0F2747]">{inspectedNode.detailNote}</p>
-          <p className="text-xs text-slate-500">{inspectedNode.summary}</p>
+          <p className="text-xs text-slate-700">{inspectedNode.summary}</p>
         </div>
 
         <button
           type="button"
           onClick={() => onNavigateTab(inspectedNode.targetTab)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0756B8] bg-white border border-slate-300 rounded-lg hover:bg-sky-50 transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0756B8] rounded-full glass-btn-secondary whitespace-nowrap shrink-0 self-start md:self-center"
         >
           <span>{inspectedNode.targetTabLabel}</span>
           <ArrowRight className="w-3.5 h-3.5" />

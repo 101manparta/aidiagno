@@ -16,7 +16,7 @@ export function ProductDetailPage({ productSlug }: { productSlug: string }) {
 
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-b from-sky-50/60 to-white border-b border-slate-200 py-14">
+      <section className="border-b border-white/60 bg-white/30 backdrop-blur-md py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/solusi"
@@ -27,27 +27,29 @@ export function ProductDetailPage({ productSlug }: { productSlug: string }) {
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+            <div className="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-9 flex flex-col justify-center space-y-5">
               <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#0756B8]">
-                <ProductIcon iconKey={product.iconKey} className="w-5 h-5" />
+                <span className="w-9 h-9 rounded-xl glass-icon-tile flex items-center justify-center">
+                  <ProductIcon iconKey={product.iconKey} className="w-5 h-5" />
+                </span>
                 <span>Modul Platform AI Diagno</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F2747]">
                 {product.name}
               </h1>
               <p className="text-lg font-medium text-[#0756B8]">{product.tagline}</p>
-              <p className="text-base text-slate-600 leading-relaxed">{product.summary}</p>
+              <p className="text-base text-slate-700 leading-relaxed">{product.summary}</p>
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   to="/kontak"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full glass-btn-primary"
                 >
                   <span>Konsultasi {product.name}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/demo"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0F2747] border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full glass-btn-secondary"
                 >
                   <span>Uji di Demo Produk</span>
                 </Link>
@@ -55,13 +57,15 @@ export function ProductDetailPage({ productSlug }: { productSlug: string }) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-                <SafeImage
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fallbackLabel={product.name}
-                  className="w-full h-full object-cover"
-                />
+              <div className="h-full min-h-[260px] rounded-3xl p-2 glass-panel-vivid overflow-hidden">
+                <div className="w-full h-full rounded-2xl overflow-hidden">
+                  <SafeImage
+                    src={product.imageUrl}
+                    alt={product.name}
+                    fallbackLabel={product.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -72,7 +76,7 @@ export function ProductDetailPage({ productSlug }: { productSlug: string }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-[#0F2747]">Rincian Kapabilitas &amp; Status Kesiapan</h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-700">
               AI Diagno membedakan secara terbuka antara fitur yang tersedia langsung, fitur yang memerlukan integrasi kustom, dan fitur dalam pengembangan.
             </p>
           </div>
@@ -81,44 +85,44 @@ export function ProductDetailPage({ productSlug }: { productSlug: string }) {
             {product.features.map((feat) => (
               <div
                 key={feat.id}
-                className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between space-y-4"
+                className="p-6 rounded-3xl glass-panel flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
                   <h3 className="text-base font-bold text-[#0F2747]">{feat.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{feat.description}</p>
+                  <p className="text-sm text-slate-700 leading-relaxed">{feat.description}</p>
                 </div>
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-white/75">
                   <AvailabilityLabel availability={feat.availability} />
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-200 text-sm">
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 text-sm">
+            <div className="p-6 rounded-3xl glass-panel-vivid space-y-1">
               <div className="font-mono text-xl font-bold text-[#16A085] tabular-nums">
                 {available.length} Fitur
               </div>
               <div className="font-semibold text-[#0F2747]">Siap Digunakan (Tersedia)</div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-700">
                 Dapat langsung diaktifkan pada proses implementasi standar.
               </p>
             </div>
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div className="p-6 rounded-3xl glass-panel space-y-1">
               <div className="font-mono text-xl font-bold text-[#0756B8] tabular-nums">
                 {custom.length} Fitur
               </div>
               <div className="font-semibold text-[#0F2747]">Memerlukan Integrasi Kustom</div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-700">
                 Menyesuaikan spesifikasi alat analyzer atau SIMRS fasilitas Anda.
               </p>
             </div>
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div className="p-6 rounded-3xl glass-panel space-y-1">
               <div className="font-mono text-xl font-bold text-amber-700 tabular-nums">
                 {planned.length} Fitur
               </div>
               <div className="font-semibold text-[#0F2747]">Dalam Pengembangan</div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-700">
                 Tidak diklaim aktif sebelum lolos validasi klinis dan teknis.
               </p>
             </div>

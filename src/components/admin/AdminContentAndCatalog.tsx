@@ -49,10 +49,10 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
         <div>
           <h2 className="text-lg font-bold text-[#0F2747]">Konten Beranda &amp; Tentang</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Status saat ini:{' '}
             <span className="font-semibold text-[#0F2747]">
               {form.status === 'published' ? 'Diterbitkan (Published)' : 'Draf (Draft)'}
@@ -64,7 +64,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F2747] bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary whitespace-nowrap shrink-0"
           >
             <Eye className="w-4 h-4" />
             <span>Pratinjau</span>
@@ -73,7 +73,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
             type="button"
             disabled={saving}
             onClick={() => void handleSave('draft')}
-            className="px-3.5 py-2 text-xs font-semibold text-[#0F2747] bg-slate-100 rounded-lg hover:bg-slate-200 disabled:opacity-60"
+            className="px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary disabled:opacity-60 whitespace-nowrap shrink-0"
           >
             Simpan Draf
           </button>
@@ -81,7 +81,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
             type="button"
             disabled={saving}
             onClick={() => void handleSave('published')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60 whitespace-nowrap shrink-0"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Menyimpan...' : 'Terbitkan Perubahan'}</span>
@@ -90,14 +90,14 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
       </div>
 
       {savedMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{savedMsg}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
           <h3 className="text-sm font-bold text-[#0F2747]">Bagian Hero &amp; CTA</h3>
 
           <div className="space-y-1.5">
@@ -107,7 +107,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
               maxLength={180}
               value={form.heroTitle}
               onChange={(e) => setForm({ ...form, heroTitle: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
               maxLength={500}
               value={form.heroSubtitle}
               onChange={(e) => setForm({ ...form, heroSubtitle: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                 maxLength={60}
                 value={form.heroPrimaryCta}
                 onChange={(e) => setForm({ ...form, heroPrimaryCta: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
               />
             </div>
             <div className="space-y-1.5">
@@ -140,7 +140,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                 maxLength={60}
                 value={form.heroSecondaryCta}
                 onChange={(e) => setForm({ ...form, heroSecondaryCta: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
               />
             </div>
           </div>
@@ -150,7 +150,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
             <select
               value={form.heroImageUrl}
               onChange={(e) => setForm({ ...form, heroImageUrl: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             >
               {mediaAssets.map((m) => (
                 <option key={m.id} value={m.url}>
@@ -164,7 +164,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
           <h3 className="text-sm font-bold text-[#0F2747]">Ringkasan Solusi, CTA Bawah &amp; Tentang</h3>
 
           <div className="space-y-1.5">
@@ -174,7 +174,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
               maxLength={400}
               value={form.solutionsIntro}
               onChange={(e) => setForm({ ...form, solutionsIntro: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
@@ -185,7 +185,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
               maxLength={180}
               value={form.ctaTitle}
               onChange={(e) => setForm({ ...form, ctaTitle: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
@@ -196,7 +196,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
               maxLength={400}
               value={form.ctaSubtitle}
               onChange={(e) => setForm({ ...form, ctaSubtitle: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
             />
           </div>
 
@@ -208,7 +208,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                 maxLength={1000}
                 value={form.aboutMission}
                 onChange={(e) => setForm({ ...form, aboutMission: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
               />
             </div>
             <div className="space-y-1.5">
@@ -218,7 +218,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                 maxLength={1000}
                 value={form.aboutVision}
                 onChange={(e) => setForm({ ...form, aboutVision: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
               />
             </div>
           </div>
@@ -227,7 +227,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
 
       {/* Challenges & Differentiators */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0F2747]">Tantangan Laboratorium</h3>
             <button
@@ -241,7 +241,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                   ].slice(0, 8),
                 })
               }
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0756B8]"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-btn-secondary text-xs font-semibold text-[#0756B8]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -249,7 +249,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
           </div>
           <div className="space-y-3">
             {form.challenges.map((c, idx) => (
-              <div key={c.id} className="p-3 border border-slate-200 rounded-lg space-y-2">
+              <div key={c.id} className="p-3.5 bg-white/55 border border-white/80 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <input
                     type="text"
@@ -259,7 +259,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                       next[idx] = { ...c, title: e.target.value };
                       setForm({ ...form, challenges: next });
                     }}
-                    className="flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded"
+                    className="flex-1 px-3 py-1.5 text-xs font-semibold rounded-xl glass-input"
                   />
                   <button
                     type="button"
@@ -269,7 +269,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                         challenges: form.challenges.filter((_, i) => i !== idx),
                       })
                     }
-                    className="p-1.5 text-rose-600 hover:bg-rose-50 rounded"
+                    className="p-1.5 text-rose-600 hover:bg-rose-50/80 rounded-full transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -282,14 +282,14 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                     next[idx] = { ...c, description: e.target.value };
                     setForm({ ...form, challenges: next });
                   }}
-                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl glass-input"
                 />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="glass-panel-strong rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0F2747]">Keunggulan Utama</h3>
             <button
@@ -303,7 +303,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                   ].slice(0, 8),
                 })
               }
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0756B8]"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-btn-secondary text-xs font-semibold text-[#0756B8]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -311,7 +311,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
           </div>
           <div className="space-y-3">
             {form.differentiators.map((d, idx) => (
-              <div key={d.id} className="p-3 border border-slate-200 rounded-lg space-y-2">
+              <div key={d.id} className="p-3.5 bg-white/55 border border-white/80 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <input
                     type="text"
@@ -321,7 +321,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                       next[idx] = { ...d, title: e.target.value };
                       setForm({ ...form, differentiators: next });
                     }}
-                    className="flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded"
+                    className="flex-1 px-3 py-1.5 text-xs font-semibold rounded-xl glass-input"
                   />
                   <button
                     type="button"
@@ -331,7 +331,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                         differentiators: form.differentiators.filter((_, i) => i !== idx),
                       })
                     }
-                    className="p-1.5 text-rose-600 hover:bg-rose-50 rounded"
+                    className="p-1.5 text-rose-600 hover:bg-rose-50/80 rounded-full transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -344,7 +344,7 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                     next[idx] = { ...d, description: e.target.value };
                     setForm({ ...form, differentiators: next });
                   }}
-                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl glass-input"
                 />
               </div>
             ))}
@@ -354,14 +354,14 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
 
       {/* Preview Modal */}
       {previewOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="fixed inset-0 z-50 bg-[#0F2747]/40 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="glass-panel-strong rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-white/75 pb-3">
               <h4 className="text-sm font-bold text-[#0F2747]">Pratinjau Konten Beranda</h4>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
-                className="p-1.5 text-slate-500 hover:text-[#0F2747]"
+                className="p-1.5 rounded-full glass-btn-secondary text-slate-600 hover:text-[#0F2747]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -371,15 +371,15 @@ export function AdminHomepageEditor({ initial, mediaAssets, onSave }: HomepageEd
                 <h2 className="text-2xl font-bold text-[#0F2747]">{form.heroTitle}</h2>
                 <p className="text-sm text-slate-600">{form.heroSubtitle}</p>
                 <div className="flex items-center gap-2 pt-1">
-                  <span className="px-4 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg">
+                  <span className="px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary">
                     {form.heroPrimaryCta}
                   </span>
-                  <span className="px-4 py-2 text-xs font-semibold text-[#0F2747] border border-slate-300 rounded-lg">
+                  <span className="px-4 py-2 text-xs font-semibold rounded-full glass-btn-secondary">
                     {form.heroSecondaryCta}
                   </span>
                 </div>
               </div>
-              <div className="aspect-[16/10] rounded-lg overflow-hidden border border-slate-200">
+              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-white/80">
                 <SafeImage src={form.heroImageUrl} alt="Pratinjau Hero" className="w-full h-full object-cover" />
               </div>
             </div>
@@ -448,17 +448,17 @@ export function AdminProductsEditor({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
         <div>
           <h2 className="text-lg font-bold text-[#0F2747]">Manajemen Produk &amp; Kesiapan Fitur</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Kelola kategori produk Smart LIS, Quality Intelligence, Laboratory Automation, dan status fitur.
           </p>
         </div>
         <button
           type="button"
           onClick={handleCreateNew}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full glass-btn-primary whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Produk</span>
@@ -472,26 +472,26 @@ export function AdminProductsEditor({
               key={p.id}
               type="button"
               onClick={() => selectProduct(p)}
-              className={`w-full text-left p-4 rounded-xl border transition-colors ${
+              className={`w-full text-left p-4 rounded-2xl transition-all ${
                 draft?.id === p.id
-                  ? 'border-[#0756B8] bg-sky-50/40'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
+                  ? 'glass-panel-vivid ring-2 ring-[#0756B8]/30'
+                  : 'glass-panel hover:bg-white/80'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#0F2747]">{p.name}</span>
                 <span className="text-[11px] font-mono text-slate-500 uppercase">{p.status}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1 line-clamp-2">{p.tagline}</p>
+              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{p.tagline}</p>
             </button>
           ))}
         </div>
 
         <div className="lg:col-span-8">
           {draft ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+            <div className="glass-panel-strong rounded-3xl p-6 space-y-5">
               {notice && (
-                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{notice}</span>
                 </div>
@@ -504,7 +504,7 @@ export function AdminProductsEditor({
                     type="text"
                     value={draft.name}
                     onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -514,7 +514,7 @@ export function AdminProductsEditor({
                     onChange={(e) =>
                       setDraft({ ...draft, status: e.target.value as ContentStatus })
                     }
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     <option value="published">Published (Terbit)</option>
                     <option value="draft">Draft</option>
@@ -529,7 +529,7 @@ export function AdminProductsEditor({
                   type="text"
                   value={draft.tagline}
                   onChange={(e) => setDraft({ ...draft, tagline: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
@@ -539,7 +539,7 @@ export function AdminProductsEditor({
                   rows={3}
                   value={draft.summary}
                   onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
@@ -549,7 +549,7 @@ export function AdminProductsEditor({
                   <select
                     value={draft.iconKey}
                     onChange={(e) => setDraft({ ...draft, iconKey: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     <option value="test-tubes">test-tubes (Smart LIS)</option>
                     <option value="shield-check">shield-check (Quality Intelligence)</option>
@@ -563,7 +563,7 @@ export function AdminProductsEditor({
                   <select
                     value={draft.imageUrl}
                     onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     {mediaAssets.map((m) => (
                       <option key={m.id} value={m.url}>
@@ -575,7 +575,7 @@ export function AdminProductsEditor({
               </div>
 
               {/* Features List */}
-              <div className="space-y-3 pt-2 border-t border-slate-200">
+              <div className="space-y-3 pt-3 border-t border-white/75">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-[#0F2747]">Daftar Fitur &amp; Ketersediaan</h4>
                   <button
@@ -594,7 +594,7 @@ export function AdminProductsEditor({
                         ].slice(0, 20),
                       })
                     }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0756B8]"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-btn-secondary text-xs font-semibold text-[#0756B8]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Fitur</span>
@@ -603,7 +603,7 @@ export function AdminProductsEditor({
 
                 <div className="space-y-3">
                   {draft.features.map((feat, idx) => (
-                    <div key={feat.id} className="p-3.5 border border-slate-200 rounded-lg space-y-2.5">
+                    <div key={feat.id} className="p-3.5 bg-white/55 border border-white/80 rounded-2xl space-y-2.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <input
                           type="text"
@@ -613,7 +613,7 @@ export function AdminProductsEditor({
                             next[idx] = { ...feat, title: e.target.value };
                             setDraft({ ...draft, features: next });
                           }}
-                          className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded"
+                          className="flex-1 min-w-[180px] px-3 py-1.5 text-xs font-semibold rounded-xl glass-input"
                         />
                         <select
                           value={feat.availability}
@@ -625,7 +625,7 @@ export function AdminProductsEditor({
                             };
                             setDraft({ ...draft, features: next });
                           }}
-                          className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white"
+                          className="px-3 py-1.5 text-xs rounded-xl glass-input"
                         >
                           <option value="available">Tersedia</option>
                           <option value="custom_integration">Integrasi Kustom</option>
@@ -640,7 +640,7 @@ export function AdminProductsEditor({
                               features: draft.features.filter((_, i) => i !== idx),
                             })
                           }
-                          className="p-1.5 text-rose-600 hover:bg-rose-50 rounded"
+                          className="p-1.5 text-rose-600 hover:bg-rose-50/80 rounded-full transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -654,18 +654,18 @@ export function AdminProductsEditor({
                           next[idx] = { ...feat, description: e.target.value };
                           setDraft({ ...draft, features: next });
                         }}
-                        className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded"
+                        className="w-full px-3 py-1.5 text-xs rounded-xl glass-input"
                       />
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200">
+              <div className="flex items-center justify-between pt-3 border-t border-white/75">
                 <button
                   type="button"
                   onClick={() => void onDeleteProduct(draft.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50/80 rounded-full transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Hapus Produk</span>
@@ -674,7 +674,7 @@ export function AdminProductsEditor({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSave()}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Produk'}</span>
@@ -725,9 +725,9 @@ export function AdminPricingEditor({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 pb-4">
+      <div className="border-b border-white/75 pb-4">
         <h2 className="text-lg font-bold text-[#0F2747]">Manajemen Paket &amp; Harga</h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-600">
           Atur visibilitas nominal, mata uang, tarif bulanan/tahunan, biaya implementasi, dan status penawaran kustom.
         </p>
       </div>
@@ -739,17 +739,17 @@ export function AdminPricingEditor({
               key={p.id}
               type="button"
               onClick={() => selectPlan(p)}
-              className={`w-full text-left p-4 rounded-xl border transition-colors ${
+              className={`w-full text-left p-4 rounded-2xl transition-all ${
                 draft?.id === p.id
-                  ? 'border-[#0756B8] bg-sky-50/40'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
+                  ? 'glass-panel-vivid ring-2 ring-[#0756B8]/30'
+                  : 'glass-panel hover:bg-white/80'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#0F2747]">{p.name}</span>
                 <span className="text-[11px] font-mono text-slate-500 uppercase">{p.status}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {p.showPrice && !p.isCustomQuote ? 'Harga Ditampilkan' : 'Penawaran Kustom'}
               </p>
             </button>
@@ -758,9 +758,9 @@ export function AdminPricingEditor({
 
         <div className="lg:col-span-8">
           {draft && (
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+            <div className="glass-panel-strong rounded-3xl p-6 space-y-5">
               {notice && (
-                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{notice}</span>
                 </div>
@@ -773,7 +773,7 @@ export function AdminPricingEditor({
                     type="text"
                     value={draft.name}
                     onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -783,7 +783,7 @@ export function AdminPricingEditor({
                     maxLength={10}
                     value={draft.currency}
                     onChange={(e) => setDraft({ ...draft, currency: e.target.value })}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -793,7 +793,7 @@ export function AdminPricingEditor({
                     onChange={(e) =>
                       setDraft({ ...draft, status: e.target.value as ContentStatus })
                     }
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   >
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
@@ -808,7 +808,7 @@ export function AdminPricingEditor({
                   type="text"
                   value={draft.targetAudience}
                   onChange={(e) => setDraft({ ...draft, targetAudience: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
@@ -818,16 +818,17 @@ export function AdminPricingEditor({
                   rows={2}
                   value={draft.description}
                   onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+              <div className="flex flex-wrap items-center gap-6 p-4 rounded-2xl bg-white/55 border border-white/80 text-xs">
                 <label className="inline-flex items-center gap-2 font-semibold text-[#0F2747]">
                   <input
                     type="checkbox"
                     checked={draft.showPrice}
                     onChange={(e) => setDraft({ ...draft, showPrice: e.target.checked })}
+                    className="w-4 h-4 accent-[#0756B8]"
                   />
                   <span>Tampilkan Nominal Harga di Publik</span>
                 </label>
@@ -836,6 +837,7 @@ export function AdminPricingEditor({
                     type="checkbox"
                     checked={draft.isCustomQuote}
                     onChange={(e) => setDraft({ ...draft, isCustomQuote: e.target.checked })}
+                    className="w-4 h-4 accent-[#0756B8]"
                   />
                   <span>Status Penawaran Kustom</span>
                 </label>
@@ -844,6 +846,7 @@ export function AdminPricingEditor({
                     type="checkbox"
                     checked={draft.highlighted}
                     onChange={(e) => setDraft({ ...draft, highlighted: e.target.checked })}
+                    className="w-4 h-4 accent-[#0756B8]"
                   />
                   <span>Sorot Paket</span>
                 </label>
@@ -864,7 +867,7 @@ export function AdminPricingEditor({
                       })
                     }
                     placeholder="Kosongkan jika kustom"
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono tabular-nums rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -881,7 +884,7 @@ export function AdminPricingEditor({
                       })
                     }
                     placeholder="Kosongkan jika kustom"
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono tabular-nums rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -899,7 +902,7 @@ export function AdminPricingEditor({
                       })
                     }
                     placeholder="Opsional"
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm font-mono tabular-nums rounded-xl glass-input"
                   />
                 </div>
               </div>
@@ -911,7 +914,7 @@ export function AdminPricingEditor({
                     type="text"
                     value={draft.billingNote}
                     onChange={(e) => setDraft({ ...draft, billingNote: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -920,12 +923,12 @@ export function AdminPricingEditor({
                     type="text"
                     value={draft.ctaLabel}
                     onChange={(e) => setDraft({ ...draft, ctaLabel: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl glass-input"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-slate-200">
+              <div className="space-y-2.5 pt-3 border-t border-white/75">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-[#0F2747]">Baris Fitur Perbandingan</h4>
                   <button
@@ -939,7 +942,7 @@ export function AdminPricingEditor({
                         ),
                       })
                     }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0756B8]"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-btn-secondary text-xs font-semibold text-[#0756B8]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Baris</span>
@@ -956,7 +959,7 @@ export function AdminPricingEditor({
                         next[idx] = { ...f, label: e.target.value };
                         setDraft({ ...draft, features: next });
                       }}
-                      className="col-span-5 px-2.5 py-1.5 text-xs border border-slate-300 rounded"
+                      className="col-span-5 px-3 py-1.5 text-xs rounded-xl glass-input"
                     />
                     <input
                       type="text"
@@ -966,7 +969,7 @@ export function AdminPricingEditor({
                         next[idx] = { ...f, value: e.target.value };
                         setDraft({ ...draft, features: next });
                       }}
-                      className="col-span-6 px-2.5 py-1.5 text-xs border border-slate-300 rounded"
+                      className="col-span-6 px-3 py-1.5 text-xs rounded-xl glass-input"
                     />
                     <button
                       type="button"
@@ -976,7 +979,7 @@ export function AdminPricingEditor({
                           features: draft.features.filter((_, i) => i !== idx),
                         })
                       }
-                      className="col-span-1 p-1.5 text-rose-600 hover:bg-rose-50 rounded"
+                      className="col-span-1 p-1.5 text-rose-600 hover:bg-rose-50/80 rounded-full transition-colors justify-self-center"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -984,11 +987,11 @@ export function AdminPricingEditor({
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200">
+              <div className="flex items-center justify-between pt-3 border-t border-white/75">
                 <button
                   type="button"
                   onClick={() => void onDeletePlan(draft.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50/80 rounded-full transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Hapus Paket</span>
@@ -997,7 +1000,7 @@ export function AdminPricingEditor({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSave()}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#0756B8] rounded-lg hover:bg-[#0F2747] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-full glass-btn-primary disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Paket Harga'}</span>

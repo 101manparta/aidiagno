@@ -255,23 +255,19 @@ export function PricingFlipCard({
               WebkitBackfaceVisibility: 'hidden',
               transform: 'rotateY(0deg) translateZ(1px)',
             }}
-            className={`col-start-1 row-start-1 relative rounded-xl border p-7 flex flex-col justify-between space-y-6 cursor-pointer transition-opacity ${
+            className={`col-start-1 row-start-1 relative rounded-3xl p-7 flex flex-col justify-between space-y-6 cursor-pointer transition-opacity ${
               isFlipped
                 ? prefersReducedMotion
                   ? 'opacity-0 pointer-events-none'
                   : 'pointer-events-none'
                 : 'opacity-100 pointer-events-auto'
-            } ${
-              plan.highlighted
-                ? 'border-[#0756B8] bg-sky-50/40 shadow-sm'
-                : 'border-slate-200 bg-white shadow-sm'
-            }`}
+            } ${plan.highlighted ? 'glass-panel-vivid' : 'glass-panel'}`}
           >
             {!prefersReducedMotion && (
               <motion.div
                 aria-hidden="true"
                 style={{ background: frontSheenBg }}
-                className="pointer-events-none absolute inset-0 rounded-xl"
+                className="pointer-events-none absolute inset-0 rounded-3xl"
               />
             )}
 
@@ -294,21 +290,21 @@ export function PricingFlipCard({
                     flipCard('right');
                   }}
                   aria-label={`Lihat rincian yang didapatkan pada paket ${plan.name}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[38px] rounded-lg text-xs font-semibold text-[#0756B8] hover:text-[#0F2747] hover:bg-sky-100/70 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756B8]"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl glass-icon-tile text-xs font-semibold text-[#0756B8] hover:text-[#0F2747] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756B8]"
                 >
                   <RotateCw className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Lihat Rincian</span>
                 </button>
               </div>
 
-              <p className="text-sm text-slate-600 leading-relaxed">{plan.description}</p>
+              <p className="text-sm text-slate-700 leading-relaxed">{plan.description}</p>
 
-              <div className="py-4 border-y border-slate-200/80 space-y-1">
+              <div className="py-4 border-y border-white/75 space-y-1">
                 {plan.showPrice && !plan.isCustomQuote && activePrice !== null ? (
                   <>
                     <div className="text-2xl font-bold text-[#0F2747] font-mono tabular-nums">
                       {formatPricingCurrency(activePrice, plan.currency)}
-                      <span className="text-xs font-sans font-normal text-slate-500 ml-1">
+                      <span className="text-xs font-sans font-normal text-slate-600 ml-1">
                         /{billingMode === 'monthly' ? 'bulan' : 'tahun'}
                       </span>
                     </div>
@@ -325,14 +321,14 @@ export function PricingFlipCard({
                   </div>
                 )}
                 {plan.billingNote && (
-                  <p className="text-xs text-slate-500 pt-1">{plan.billingNote}</p>
+                  <p className="text-xs text-slate-600 pt-1">{plan.billingNote}</p>
                 )}
               </div>
 
               <ul className="space-y-2.5 text-sm">
                 {plan.features.map((feat, idx) => (
                   <li key={idx} className="flex items-start justify-between gap-3">
-                    <span className="text-slate-500 text-xs">{feat.label}</span>
+                    <span className="text-slate-600 text-xs">{feat.label}</span>
                     <span className="text-[#0F2747] text-xs font-semibold text-right">
                       {feat.value}
                     </span>
@@ -342,7 +338,7 @@ export function PricingFlipCard({
             </div>
 
             <div className="relative space-y-2.5 pt-1">
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500">
+              <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-600">
                 <RotateCw className="w-3 h-3 text-[#0756B8]" strokeWidth={1.75} />
                 <span>Klik atau geser kartu untuk lihat rincian yang didapatkan</span>
               </div>
@@ -351,10 +347,8 @@ export function PricingFlipCard({
                 to="/kontak"
                 tabIndex={isFlipped ? -1 : 0}
                 onClick={(e) => e.stopPropagation()}
-                className={`inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756B8] ${
-                  plan.highlighted
-                    ? 'bg-[#0756B8] text-white hover:bg-[#0F2747]'
-                    : 'bg-white text-[#0F2747] border border-slate-300 hover:bg-slate-50'
+                className={`inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756B8] ${
+                  plan.highlighted ? 'glass-btn-primary' : 'glass-btn-secondary'
                 }`}
               >
                 <span>{plan.ctaLabel || 'Minta Penawaran'}</span>
@@ -374,28 +368,24 @@ export function PricingFlipCard({
                 ? 'none'
                 : 'rotateY(180deg) translateZ(1px)',
             }}
-            className={`col-start-1 row-start-1 relative rounded-xl border p-7 flex flex-col justify-between space-y-5 cursor-pointer text-white transition-opacity ${
+            className={`col-start-1 row-start-1 relative rounded-3xl p-7 flex flex-col justify-between space-y-5 cursor-pointer text-white glass-panel-navy transition-opacity ${
               isFlipped
                 ? 'opacity-100 pointer-events-auto'
                 : prefersReducedMotion
                   ? 'opacity-0 pointer-events-none'
                   : 'pointer-events-none'
-            } ${
-              plan.highlighted
-                ? 'bg-[#0F2747] border-[#38BDF8]/70 shadow-sm'
-                : 'bg-[#0F2747] border-slate-700 shadow-sm'
             }`}
           >
             {!prefersReducedMotion && (
               <motion.div
                 aria-hidden="true"
                 style={{ background: backSheenBg }}
-                className="pointer-events-none absolute inset-0 rounded-xl"
+                className="pointer-events-none absolute inset-0 rounded-3xl"
               />
             )}
 
             <div className="relative space-y-4">
-              <div className="flex items-start justify-between gap-3 border-b border-slate-700/80 pb-3.5">
+              <div className="flex items-start justify-between gap-3 border-b border-white/20 pb-3.5">
                 <div>
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8]">
                     <Layers className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -414,7 +404,7 @@ export function PricingFlipCard({
                     flipCard('left');
                   }}
                   aria-label={`Kembali ke ringkasan paket ${plan.name}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[38px] rounded-lg text-xs font-semibold text-[#38BDF8] hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white/15 border border-white/25 backdrop-blur-md text-xs font-semibold text-white hover:bg-white/25 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Ringkasan</span>
@@ -422,21 +412,21 @@ export function PricingFlipCard({
               </div>
 
               <div className="space-y-2.5">
-                <div className="text-xs font-semibold text-slate-300">
+                <div className="text-xs font-semibold text-slate-200">
                   Cakupan Modul &amp; Kapabilitas
                 </div>
                 <ul className="space-y-2">
                   {deliverables.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2
-                        className="w-4 h-4 text-[#16A085] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5"
                         strokeWidth={2}
                       />
                       <div className="space-y-0.5">
                         <div className="text-xs font-semibold text-white">
                           {item.title}
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed">
+                        <p className="text-[11px] text-slate-200/90 leading-relaxed">
                           {item.detail}
                         </p>
                       </div>
@@ -445,7 +435,7 @@ export function PricingFlipCard({
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-slate-700/80 space-y-1.5">
+              <div className="pt-3 border-t border-white/20 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8]">
                   <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>Ringkasan Spesifikasi Teknis</span>
@@ -456,7 +446,7 @@ export function PricingFlipCard({
                       key={idx}
                       className="flex items-center justify-between gap-2 text-[11px]"
                     >
-                      <span className="text-slate-300">{feat.label}</span>
+                      <span className="text-slate-200/90">{feat.label}</span>
                       <span className="font-semibold text-white text-right">
                         {feat.value}
                       </span>
@@ -467,7 +457,7 @@ export function PricingFlipCard({
             </div>
 
             <div className="relative space-y-2.5 pt-1">
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-300">
+              <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-200">
                 <RotateCcw className="w-3 h-3 text-[#38BDF8]" strokeWidth={1.75} />
                 <span>Ketuk atau geser kartu untuk kembali ke depan</span>
               </div>
@@ -476,7 +466,7 @@ export function PricingFlipCard({
                 to="/kontak"
                 tabIndex={isFlipped ? 0 : -1}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-lg bg-[#38BDF8] text-[#0F2747] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+                className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-full bg-white/95 text-[#0F2747] border border-white hover:bg-white transition-colors shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
               >
                 <span>{plan.ctaLabel || 'Minta Penawaran'}</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TestTubes } from 'lucide-react';
+import { Microscope } from 'lucide-react';
 
 interface SafeImageProps {
   src?: string;
@@ -16,10 +16,12 @@ export function SafeImage({ src, alt, className = '', fallbackLabel }: SafeImage
       <div
         role="img"
         aria-label={alt}
-        className={`bg-gradient-to-br from-slate-100 via-sky-50 to-slate-200 border border-slate-200 flex flex-col items-center justify-center gap-2 text-[#0F2747]/70 p-6 ${className}`}
+        className={`glass-panel-vivid flex flex-col items-center justify-center gap-2 text-[#0F2747]/80 p-6 ${className}`}
       >
-        <TestTubes className="w-8 h-8 text-[#0756B8]" strokeWidth={1.6} />
-        <span className="text-xs font-medium text-center text-slate-600 max-w-xs">
+        <div className="w-12 h-12 rounded-2xl glass-icon-tile flex items-center justify-center text-[#0756B8]">
+          <Microscope className="w-6 h-6" strokeWidth={1.75} />
+        </div>
+        <span className="text-xs font-semibold text-center max-w-[200px]">
           {fallbackLabel || alt}
         </span>
       </div>
